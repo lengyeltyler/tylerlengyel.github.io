@@ -66,6 +66,7 @@
     const navigation = [
       ["/", "Home", "home"],
       ["/linearA/", "Linear A", "linear-a"],
+      ["/phil/", "Phil", "phil"],
       ["/createPhil/", "createPhil", "create-phil"],
       ["/nakes/", "Snake", "nakes"],
       ["/stamps/", "Stamps", "stamps"],
