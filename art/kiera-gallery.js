@@ -11,6 +11,7 @@
     }
     for (const panel of document.querySelectorAll('[data-art-panel]')) {
       panel.hidden = panel.id !== selected;
+      if (panel.hidden) panel.querySelector('video')?.pause();
     }
   }
   window.addEventListener('hashchange', selectSection);

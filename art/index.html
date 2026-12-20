@@ -247,6 +247,14 @@
     .phils-grid { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
     .phils-grid .kiera-image img { height:auto; aspect-ratio:1; object-fit:contain; }
     [data-art-panel] { scroll-margin-top:110px; }
+    #short-films { min-width: 0; }
+    #short-films video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
   </style>
 </head>
 
@@ -261,12 +269,13 @@
         <p class="eyebrow">Art</p>
         <h1>Art</h1>
         <p class="lede">
-          A working archive of image experiments, artwork, the Kiera Fund collection, and Phils.
+          A working archive of image experiments, artwork, the Kiera Fund collection, Phils, and short films.
         </p>
         <nav class="art-nav" aria-label="Art sections">
           <a class="link-button is-active" href="#pepe" data-art-section="pepe" aria-current="page">Pepe</a>
           <a class="link-button" href="#kiera" data-art-section="kiera">Kiera</a>
           <a class="link-button" href="#phils" data-art-section="phils">Phils</a>
+          <a class="link-button" href="#short-films" data-art-section="short-films">Short Films</a>
         </nav>
       </section>
 
@@ -320,6 +329,19 @@
 <figure class="kiera-card"><button class="kiera-image" type="button" data-kiera-image="https://raw2.seadn.io/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/da0dd1cc20b3a06915d284d3ea6474/a9da0dd1cc20b3a06915d284d3ea6474.svg" data-title="Phil-Gold #3" data-release="https://opensea.io/item/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/3" data-marketplace="OpenSea" aria-label="Preview Phil-Gold #3"><img src="https://raw2.seadn.io/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/da0dd1cc20b3a06915d284d3ea6474/a9da0dd1cc20b3a06915d284d3ea6474.svg" alt="Phil-Gold #3" loading="lazy" decoding="async" /></button><figcaption><span class="gallery-meta">Token #3</span><h3>Phil-Gold #3</h3><a href="https://opensea.io/item/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/3" target="_blank" rel="noopener noreferrer">View on OpenSea</a></figcaption></figure>
 <figure class="kiera-card"><button class="kiera-image" type="button" data-kiera-image="https://raw2.seadn.io/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/b17291a7d35b7a01dd5e6ccc8d6695/f8b17291a7d35b7a01dd5e6ccc8d6695.svg" data-title="Phil-Warlock #4" data-release="https://opensea.io/item/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/4" data-marketplace="OpenSea" aria-label="Preview Phil-Warlock #4"><img src="https://raw2.seadn.io/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/b17291a7d35b7a01dd5e6ccc8d6695/f8b17291a7d35b7a01dd5e6ccc8d6695.svg" alt="Phil-Warlock #4" loading="lazy" decoding="async" /></button><figcaption><span class="gallery-meta">Token #4</span><h3>Phil-Warlock #4</h3><a href="https://opensea.io/item/ethereum/0x9732f84c54407cd846b3e987594417bcfa30644e/4" target="_blank" rel="noopener noreferrer">View on OpenSea</a></figcaption></figure></div>
       </section>
+
+      <section id="short-films" data-art-panel class="surface-card gallery-panel" aria-labelledby="film-title" hidden>
+        <div class="gallery-heading">
+          <span class="eyebrow">Short Films</span>
+          <h2 id="film-title">Until We Walk Again</h2>
+          <span class="gallery-meta">2026 &middot; Animated short &middot; 8:48</span>
+        </div>
+        <video controls playsinline preload="none" width="1280" height="720" aria-labelledby="film-title"
+          poster="/art/films/until-we-walk-again.jpg" src="/art/films/until-we-walk-again.mp4">
+          <a href="/art/films/until-we-walk-again.mp4">Watch Until We Walk Again</a>
+        </video>
+        <p class="section-note">Tyler and his dog Kiera leave Texas for a new start in Colorado. A story about losing family, choosing sobriety, and finding the words for a first prayer.</p>
+      </section>
     </div>
   </main>
 
@@ -334,7 +356,7 @@
   </div>
 
   <dialog class="kiera-dialog" data-kiera-dialog aria-labelledby="kiera-preview-title"><header><h2 id="kiera-preview-title"></h2><button type="button" class="link-button" data-kiera-close aria-label="Close artwork preview">Close</button></header><img alt="" /><div class="kiera-links"><a data-kiera-original target="_blank" rel="noopener noreferrer">Open original image</a><a data-kiera-release target="_blank" rel="noopener noreferrer">View on Manifold</a></div></dialog>
-  <script src="/art/kiera-gallery.js?v=20261117-phils"></script>
+  <script src="/art/kiera-gallery.js?v=20261219-films"></script>
   <script src="/art/pepe-gallery.js?v=20261126-posters"></script>
 </body>
 </html>
