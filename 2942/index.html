@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2942 — Pacific Campaign | Tyler Lengyel</title>
+<meta name="description" content="Play 2942, a free browser arcade shooter. Pilot five spacecraft through six missions, collect Flux and take down six bosses.">
+<meta name="theme-color" content="#080e23"><link rel="icon" href="nova.png">
+<meta property="og:title" content="2942 — Pacific Campaign"><meta property="og:image" content="https://tylerlengyel.com/2942/mark.png">
+<link rel="canonical" href="https://tylerlengyel.com/2942/">
+<link rel="stylesheet" href="arcade.css"></head>
+<body>
+<header><nav class="wrap"><a href="/games/"><span aria-hidden="true">←</span> Games</a><a href="#fleet">Fleet</a><a href="#controls">Controls</a></nav></header>
+<main>
+<section class="hero">
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="saucer"></div></div>
+<div class="wrap intro">
+<p class="tag">Pacific campaign</p>
+<h1><img src="mark.png" alt="2942"></h1>
+<p class="pitch">Break the blockade at Sun Reef. Hunt the mechanical leviathan in the Arctic. Bring your upgrades with you.</p>
+<div class="actions"><a class="launch" href="play/">Play now <span aria-hidden="true">▶</span></a><button id="watch" aria-haspopup="dialog">Watch trailer</button></div>
+<p class="note">Free in your browser · No account required</p>
+</div></section>
+<div class="wrap">
+<section class="stats" aria-label="Campaign overview"><div><b>06</b> Missions</div><div><b>05</b> Ships</div><div><b>60</b> Upgrades</div></section>
+<section id="fleet"><p class="tag">Flight hangar</p><h2>Meet the fleet</h2>
+<div class="fleet">
+<article><div class="craft halo"></div><h3>Halo</h3><small>Starter</small><p>Twin plasma cannons and a phase shift for slipping through enemy fire.</p></article>
+<article><img src="specter.png" alt=""><h3>Specter</h3><small>Clear Sun Reef</small><p>Thread through tight formations with rapid needles and a burst of speed.</p></article>
+<article><img src="titan.png" alt=""><h3>Titan</h3><small>Clear Iron Port</small><p>Heavy railguns keep firing behind an armored shield.</p></article>
+<article><img src="nova.png" alt=""><h3>Nova</h3><small>Clear Storm Eye</small><p>Fan out flares and burn away incoming rounds with a solar pulse.</p></article>
+<article><img src="eclipse.png" alt=""><h3>Eclipse</h3><small>Clear Inferno Strait</small><p>Seeking orbs track targets while the ghost drive phases through danger.</p></article>
+</div></section>
+<section id="controls"><div><p class="tag">Pilot guide</p><h2>Controls</h2>
+<p>Collect gold Flux and spend it in the workshop. Break violet crystals in Frozen Dominion for 40 Flux each.</p>
+<p>Your scores, upgrades and mission checkpoints stay in this browser. Use <strong>Level Select</strong> to resume on the same difficulty. Clearing site data removes your saves.</p>
+<a class="launch" href="play/">Play now <span aria-hidden="true">▶</span></a></div>
+<dl><div><dt>Move</dt><dd>WASD / Arrows</dd></div><div><dt>Fire continuously</dt><dd>Hold Space</dd></div><div><dt>Special ability</dt><dd>Shift / X</dd></div><div><dt>Confirm / Continue</dt><dd>Enter</dd></div><div><dt>Hangar / Workshop</dt><dd>H / U</dd></div><div><dt>Pause / Resume</dt><dd>P</dd></div><div><dt>Menu while paused</dt><dd>M</dd></div><div><dt>Retry mission</dt><dd>R</dd></div><div><dt>Fullscreen</dt><dd>F</dd></div></dl></section>
+<footer><a href="/">Tyler Lengyel</a><a href="/games/">All games</a><a href="https://godotengine.org/license/" rel="noopener">Godot Engine</a></footer></div>
+</main>
+<dialog aria-label="2942 gameplay trailer"><form method="dialog"><button>Close ×</button></form><video controls playsinline preload="none" aria-label="2942 gameplay trailer, music and gameplay sounds only" src="trailer.mp4"></video></dialog>
+<script>
+const dialog=document.querySelector('dialog'), video=document.querySelector('video')
+document.querySelector('#watch').onclick=()=>{dialog.showModal();video.play().catch(()=>{})}
+dialog.onclose=()=>video.pause()
+</script></body></html>

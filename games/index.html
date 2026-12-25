@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games | Tyler Lengyel</title>
+<meta name="description" content="Play 2942 and Snake Arcade in your browser.">
+<link rel="canonical" href="https://tylerlengyel.com/games/">
+<link rel="stylesheet" href="/assets/site-theme.css">
+<script src="/assets/site-shell.js?v=20261224-games"></script>
+<style>
+.library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:24px}
+.library a{background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;display:grid;align-content:start}
+.library a:is(:hover,:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.library figure{margin:0;height:clamp(185px,25vw,290px);display:grid;place-items:center;background:#071531 url(/2942/dawn.png) center 31%/cover;image-rendering:pixelated}
+.library figure img{width:66%;filter:drop-shadow(0 6px #06132d)}
+.library .snake{background-color:#071e21;background-image:linear-gradient(#173435 1px,transparent 1px),linear-gradient(90deg,#173435 1px,transparent 1px);background-size:24px 24px}
+.snake svg{width:70%;height:80%}
+.library section{padding:24px}
+.library h2{margin:0 0 10px;font-size:1.55rem}
+.library p{line-height:1.5;margin:0 0 20px}
+.library b{font:700 .85rem monospace;text-transform:uppercase;border-bottom:2px solid}
+</style></head>
+<body><header data-site-header="games"></header>
+<main class="page-shell page-stack"><section><p class="eyebrow">Tyler Lengyel / Arcade</p><h1 class="hero-title">Games</h1></section>
+<div class="library"><a href="/2942/"><figure><img src="/2942/mark.png" alt=""></figure>
+<section><h2>2942</h2><p>Take a fleet of five spacecraft from Sun Reef to Frozen Dominion in a six-mission arcade shooter.</p><b>Explore 2942 →</b></section></a>
+<a href="/nakes/"><figure class="snake"><svg aria-hidden="true" viewBox="0 0 280 140"><path d="M18 109H96V35H154V88H222" stroke="#95ed77" stroke-width="20" fill="none" stroke-dasharray="16 3"/><path fill="#bcff88" d="M205 75h26v26h-26z"/><path d="M220 79h6v6h-6zm0 12h6v6h-6z"/><path fill="#ff6969" d="M251 43h19v19h-19z"/></svg></figure>
+<section><h2>Snake Arcade</h2><p>Chase the next bite, avoid your tail and climb the global leaderboard across 69 levels.</p><b>Play Snake →</b></section></a></div></main></body></html>

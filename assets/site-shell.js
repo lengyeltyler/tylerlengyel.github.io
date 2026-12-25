@@ -68,7 +68,7 @@
       ["/linearA/", "Linear A", "linear-a"],
       ["/phil/", "Phil", "phil"],
       ["/createPhil/", "createPhil", "create-phil"],
-      ["/nakes/", "Snake", "nakes"],
+      ["/games/", "Games", "games"],
       ["/stamps/", "Stamps", "stamps"],
       ["/art/", "Art", "art"],
       ["/articles/", "Articles", "articles"],
@@ -100,7 +100,7 @@
   function buildHeader() {
     document.querySelectorAll("[data-site-header]").forEach((header) => {
       header.classList.add("site-header");
-      header.innerHTML = headerMarkup(header.dataset.siteHeader || "");
+      header.innerHTML = headerMarkup(header.dataset.siteHeader === "nakes" ? "games" : header.dataset.siteHeader || "");
     });
 
     document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
