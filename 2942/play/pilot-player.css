@@ -50,3 +50,47 @@ dialog button:disabled{opacity:.5}#problem{color:#ffb596;margin:10px 0 0}
  #choices{margin-top:5px;gap:4px}
  #choices button{min-height:44px;padding:6px}
 }
+
+/* Phase 14 */
+#ranks.ranked{border-color:#5affe3;box-shadow:inset 0 -2px #5affe3}
+#ranknote{position:fixed;top:calc(var(--bar) + 6px);left:50%;transform:translateX(-50%);background:#09182ffa;color:#ffe7ae;padding:9px 15px;border:1px solid #edb058;max-width:95vw;width:max-content;text-align:center;pointer-events:none}
+#board{width:min(625px,96vw);max-height:92dvh;padding:clamp(12px,3vw,26px);overflow:auto;background:linear-gradient(150deg,#132d4e,#071226 46%);font-size:14px}
+#board header,#board .period,#board .seasons,#board .filters,#enlist{display:flex;gap:8px;align-items:center}
+#board header{justify-content:space-between}
+#board h1{margin:3px 0;font-size:clamp(21px,4vw,30px)}
+#board small,#board label{font-size:11px;letter-spacing:.1em;color:#87c8ec;text-transform:uppercase}
+#board button,#board select{min-height:42px;padding:6px 10px}
+#board button[hidden]{display:none}
+#board .seasons{margin:17px 0 12px}
+#board .seasons button,#board label{flex:1;min-width:0}
+#board [aria-pressed=true],#join{background:#5affe3;color:#051024;font-weight:bold}
+#board select{display:block;margin-top:4px;width:100%;background:#09192e;color:white;border:1px solid #35567e;font:14px system-ui;border-radius:4px}
+#board .period{font-size:12px;color:#afc5df;margin:8px 0}
+#dates{flex:1;text-wrap:balance;word-break:keep-all}
+#board .period{flex-wrap:wrap}
+@media(max-width:480px){#dates{flex:1 0 100%}}
+#mine:not(:empty){padding:12px;background:#0d3040;border-left:3px solid #54f7db;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#mine strong{color:#5affe3;font-size:18px;margin-right:auto}
+#mine span{font-size:12px}
+#result{color:#bdd0ec;font-size:13px}
+#board table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+#board th{color:#92abca;font-size:11px;text-transform:uppercase}
+#board th,#board td{padding:9px 4px;border-bottom:1px solid #28405b}
+#board td:nth-child(2){overflow-wrap:anywhere}
+#board :is(th,td):nth-child(n+3){text-align:right}
+#board td:last-child,#board tbody tr:nth-child(-n+3) td:first-child{color:#ffcc72;font-weight:bold}
+#board .self{background:#0d3545;color:#5affe3}
+#enlist{font-size:13px;margin-top:12px}
+#enlist p{flex:1}
+#board summary{color:#5affe3;cursor:pointer;padding:10px 0}
+#board details{font:14px/1.55 system-ui}
+@media(max-width:540px){
+ #pilot{min-width:0;max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+ #pilot[hidden]{display:none}
+ #status{overflow-wrap:anywhere;font-size:10px}
+ #board button,#board select{padding:5px;font-size:12px}
+ #board .filters,#board .seasons{gap:4px}
+ #board label{letter-spacing:0;font-size:10px}
+ #board table{font-size:12px}
+ #enlist{display:block}
+}

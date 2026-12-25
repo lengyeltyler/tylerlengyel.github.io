@@ -1,4 +1,4 @@
-import {setup} from './accounts.js?v=135d'
+import {setup} from './accounts.js?v=14'
 const $=s=>document.querySelector(s)
 const frame=$('#game'), full=$('#full'), status=$('#status')
 const pilot=setup(frame,status)
@@ -20,7 +20,7 @@ window.toggleScreen=async()=>{
 full.onclick=window.toggleScreen
 full.onpointerdown=e=>e.preventDefault()
 document.addEventListener('fullscreenchange',update)
-addEventListener('keydown',e=>{if(!$('#panel').open&&e.code==='KeyF'&&!e.metaKey&&!e.ctrlKey&&!e.repeat)window.toggleScreen()})
+addEventListener('keydown',e=>{if(!document.querySelector('dialog[open]')&&e.code==='KeyF'&&!e.metaKey&&!e.ctrlKey&&!e.repeat)window.toggleScreen()})
 const held=new Set()
 function key(code,down){
   const canvas=frame.contentDocument?.querySelector('canvas')

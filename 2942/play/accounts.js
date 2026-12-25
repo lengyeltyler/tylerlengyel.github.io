@@ -1,5 +1,6 @@
+import {leaderboards} from './ranks.js?v=14'
 import {project} from './config.js'
-import {Journal,empty,summary,apply,validate} from './pilot-services.js?v=135d'
+import {Journal,empty,summary,apply,validate} from './pilot-services.js?v=14'
 const $=s=>document.querySelector(s)
 const panel=$('#panel'),button=$('#pilot'),fields=$('#fields'),copy=$('#copy'),choices=$('#choices')
 const note=text=>$('#problem').textContent=text
@@ -38,6 +39,7 @@ function input(label,autocomplete,pattern){
 }
 export function setup(frame,status){
   let client,owner=null,journal=null,guest=null,expected=null,loaded=false,verifying=false,returning=false
+  const ranks=leaderboards(frame,()=>client,()=>expected&&loaded?owner:null)
   const notify=t=>status.textContent=t
   const close=()=>{panel.close();frame.contentDocument?.querySelector('canvas')?.focus()}
   const back=()=>action('Back to game',close)
@@ -59,7 +61,7 @@ export function setup(frame,status){
   function launch(state=null){
     expected=!!state
     window.flightSeed=state?JSON.stringify(validate(state)):''
-    frame.src='pilot-game.html?v=135d'
+    frame.src='pilot-game.html?v=14'
   }
   function accept(event){
     if(event?.v!==1||event.game!=='2942'||!event.data)return
@@ -69,6 +71,7 @@ export function setup(frame,status){
       if(type==='ready'){
         if(data.account!==expected)throw Error('Unexpected save scope')
         loaded=true
+        ranks.ready(data.difficulty)
         if(!expected)guest=validate(data.snapshot)
         notify(expected?(journal.queue.length?'Sync pending':'Cloud ready'):data.persistent?'Local saves':'Session only')
         if(returning&&!expected&&owner){
@@ -77,7 +80,11 @@ export function setup(frame,status){
           signedIn(true).catch(unavailable)
         }else if(project)button.hidden=false
       }else if(loaded){
-        if(expected)journal.accept(event)
+        if(expected){
+          if(type==='rankStart'||type==='rankWave'){ranks.track(type,data);return}
+          const request=journal.accept(event)
+          if(type==='clear')ranks.track(type,data,request,journal)
+        }
         else apply(guest,event)
       }
     }catch{notify('Invalid save');page('Save unavailable','Your previous save is unchanged.');action('Reload',reload)}
@@ -180,6 +187,7 @@ export function setup(frame,status){
   panel.oncancel=e=>{e.preventDefault();if(!fields.inert&&loaded&&(!owner||expected&&!journal?.conflict))close()}
   function blocked(expired){
     journal?.stop();frame.removeAttribute('src');loaded=false
+    ranks.stop()
     window.flightSeed=''
     button.hidden=true
     page(expired?'Signed out':'Session changed',expired?'Reload and sign in again to resume. Pending saves stay on this browser for the original pilot.':'Reload to load the current pilot. Pending saves remain with the original account.')

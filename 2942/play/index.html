@@ -3,9 +3,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://uansyqqtzrfcegvvewen.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'">
 <link rel="modulepreload" href="supabase.js">
 <meta name="theme-color" content="#050e21"><title>Play 2942 | Tyler Lengyel</title>
-<link rel="icon" href="../nova.png"><link rel="stylesheet" href="pilot-player.css?v=135d">
+<link rel="icon" href="../nova.png"><link rel="stylesheet" href="pilot-player.css?v=14">
 </head><body>
-<nav><a href="../">← 2942</a><span id="status" role="status">Loading…</span><button hidden id="pilot">Sign in</button><button id="full">Fullscreen</button></nav>
+<nav><a href="../">← 2942</a><span id="status" role="status">Loading…</span><button id="ranks" aria-label="Leaderboards" disabled>Ranks</button><button hidden id="pilot">Sign in</button><button id="full">Fullscreen</button></nav>
 <main><iframe id="game" title="2942" allow="fullscreen; autoplay" allowfullscreen></iframe></main>
 <div id="keys">WASD / Arrows &nbsp; Move &nbsp; · &nbsp; Space &nbsp; Fire &nbsp; · &nbsp; X &nbsp; Skill &nbsp; · &nbsp; P &nbsp; Pause &nbsp; · &nbsp; F &nbsp; Fullscreen</div>
 <section id="touch" aria-label="Touch controls">
@@ -16,4 +16,20 @@
 <div class="eyeline">2942 &nbsp; / &nbsp; PILOT ID</div><h1 id="heading"></h1>
 <form id="fields"><div id="copy"></div><div id="choices"></div></form>
 <p id="problem" role="alert"></p></dialog>
-<script type="module" src="pilot-player.js?v=135d"></script></body></html>
+<dialog id="board" aria-labelledby="ranktitle">
+<header><div><small>2942 &nbsp; / &nbsp; FLIGHT RECORDS</small><h1 id="ranktitle">Global rankings</h1></div><button id="dismiss">Close</button></header>
+<div class="seasons"><button data-span="all" aria-pressed="true">All time</button><button data-span="week">Weekly</button><button data-span="month">Monthly</button></div>
+<div class="filters"><label>Difficulty<select id="tier"></select></label><label>Mission<select id="stage"></select></label><label>Spacecraft<select id="craft"></select></label></div>
+<div class="period"><span id="dates"></span><button id="previous" hidden>Previous</button><button id="refresh">Refresh</button></div>
+<section id="mine"></section>
+<div id="enlist"><p id="participation"></p><button id="join" hidden>Enable ranked play</button></div>
+<details><summary>Scoring &amp; competition rules</summary>
+<p>Each mission contributes your highest ranked clear. Only points earned in that mission count. A ship filter includes only flights with that craft. Equal scores share rank.</p>
+<p>Start with Halo at Sun Reef. Clear each preceding mission in ranked play on the same difficulty. Ranked clears of missions 1–4 qualify the next ship across difficulties. Existing saves stay playable.</p>
+<p>Weekly boards reset Monday at 00:00 UTC. Monthly boards reset on the first day at 00:00 UTC. Server save time decides the period. All-time records remain.</p>
+<p>Stay online through the boss and cloud save. Each pilot can have one ranked run at a time, up to 45 minutes. Interrupted or rejected runs still use ordinary saves. Turning ranking off stops future submissions. Existing results remain public.</p></details>
+<p id="result" role="status"></p>
+<table><thead><tr><th>Rank</th><th>Pilot</th><th>Clears</th><th>Points</th></tr></thead><tbody id="leaders"></tbody></table>
+
+</dialog><div id="ranknote" role="status" hidden></div>
+<script type="module" src="pilot-player.js?v=14"></script></body></html>

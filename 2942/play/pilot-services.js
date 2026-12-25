@@ -72,6 +72,7 @@ export class Journal {
     if(this.conflict){this.notify('Save conflict');return}
     if(!this.storageError)this.notify('Saving…')
     this.timer??=setTimeout(()=>this.flush(),event.type==='clear'?0:1600)
+    return item.p_request
   }
   flush(){
     clearTimeout(this.timer);this.timer=null
