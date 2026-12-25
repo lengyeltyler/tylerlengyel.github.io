@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2942 | Flight</title>
+<style>
+*{box-sizing:border-box}body,canvas{margin:0;background:#050e21;display:block;overflow:hidden;touch-action:none;outline:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:22px;background:#050e21;color:#9adbff;font:bold 14px monospace}
+#loading img{width:62vw;image-rendering:pixelated;margin:auto}progress{accent-color:#5affe3;width:100%}#msg{max-width:80vw}
+</style></head><body>
+<canvas id="canvas" tabindex="0" aria-label="2942 arcade game"></canvas>
+<div id="loading"><img src="../mark.png" alt="2942"><progress id="progress"></progress><div role="status" id="msg">Loading flight systems…</div></div>
+<script src="index.js"></script>
+<script>
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"pilot-135c.pck":6589300,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}
+config.mainPack='pilot-135c.pck'
+window.pilotState=parent===window?'':parent.flightSeed||''
+const screenCanvas=document.querySelector("canvas"),bar=document.querySelector("progress"),msg=document.querySelector("#msg")
+const report=(type,data)=>parent.postMessage({game:"2942",v:1,type,data},location.origin)
+window.arcadeEvent=raw=>{const {type,data}=JSON.parse(raw);report(type,data)}
+addEventListener("keydown",event=>{
+ if(event.code==="KeyF"&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&parent!==window){
+  event.preventDefault();event.stopImmediatePropagation()
+  if(!event.repeat)parent.toggleScreen()
+ }
+},true)
+let timer
+function retry(){
+ if(!document.querySelector("#loading")||document.querySelector("#retry"))return
+ const button=document.createElement("button")
+ button.id="retry";button.textContent="Retry download"
+ button.style.cssText="padding:14px;border:0;background:#5affe3;color:#050e21;font:bold 15px monospace;cursor:pointer"
+ button.onclick=()=>location.reload()
+ document.querySelector("#loading").append(button)
+}
+function arm(){clearTimeout(timer);timer=setTimeout(retry,25000)}
+arm()
+function fail(err){
+ retry()
+ msg.textContent=String(err)+" — Try reloading in a current browser with WebGL 2 enabled."
+ bar.remove()
+ report("failure",{})
+}
+try{
+ const missing=Engine.getMissingFeatures({threads:false})
+ if(missing.length)throw Error(missing.join(", "))
+ new Engine(config).startGame({canvas:screenCanvas,onProgress:(n,total)=>{
+  arm();if(total>0){bar.max=total;bar.value=n;msg.textContent=n>=total?"Starting engine…":"Loading "+Math.round(100*n/total)+"%"}
+ }}).then(()=>{clearTimeout(timer);document.querySelector("#loading").remove();screenCanvas.focus()},fail)
+}catch(err){fail(err)}
+</script></body></html>
