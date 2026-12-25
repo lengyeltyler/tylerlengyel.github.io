@@ -1,4 +1,4 @@
-import {leaderboards} from './ranks.js?v=14'
+import {leaderboards} from './ranks.js?v=15'
 import {project} from './config.js'
 import {Journal,empty,summary,apply,validate} from './pilot-services.js?v=14'
 const $=s=>document.querySelector(s)
@@ -61,7 +61,7 @@ export function setup(frame,status){
   function launch(state=null){
     expected=!!state
     window.flightSeed=state?JSON.stringify(validate(state)):''
-    frame.src='pilot-game.html?v=14'
+    frame.src='pilot-game.html?v=15'
   }
   function accept(event){
     if(event?.v!==1||event.game!=='2942'||!event.data)return
@@ -80,8 +80,11 @@ export function setup(frame,status){
           signedIn(true).catch(unavailable)
         }else if(project)button.hidden=false
       }else if(loaded){
+        if(['rankStart','rankWave','rankEnd'].includes(type)){
+          if(expected)ranks.track(type,data)
+          return
+        }
         if(expected){
-          if(type==='rankStart'||type==='rankWave'){ranks.track(type,data);return}
           const request=journal.accept(event)
           if(type==='clear')ranks.track(type,data,request,journal)
         }

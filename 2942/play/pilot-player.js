@@ -1,4 +1,4 @@
-import {setup} from './accounts.js?v=14'
+import {setup} from './accounts.js?v=15'
 const $=s=>document.querySelector(s)
 const frame=$('#game'), full=$('#full'), status=$('#status')
 const pilot=setup(frame,status)

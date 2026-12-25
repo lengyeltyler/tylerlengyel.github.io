@@ -103,10 +103,13 @@ export function leaderboards(frame,client,owner){
     if(type==='rankStart')run={pilot:owner(),level:data.mission}
     const attempt=run
     if(!attempt)return
-    if(type==='clear')run=null
+    if(type==='clear'||type==='rankEnd')run=null
+    if(type==='rankEnd')notify('Ranked run ended. Retries are unranked.')
     chain=chain.then(async()=>{
       if(!enabled||owner()!==attempt.pilot||attempt.failed)return
-      if(type==='rankStart'){
+      if(type==='rankEnd'){
+        await submit('end',{ticket:attempt.ticket})
+      }else if(type==='rankStart'){
         attempt.ticket=(await submit('start',data)).ticket
         notify('Ranked · '+missions[data.mission]+' / '+tiers[data.difficulty])
       }else if(type==='rankWave'){
